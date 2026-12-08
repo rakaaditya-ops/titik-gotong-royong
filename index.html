@@ -1,1 +1,410 @@
 
+<!doctype html>
+<html lang="id" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Titik Gotong Royong — Peta kisah kebaikan dari seluruh Nusantara</title>
+  <meta name="description" content="Satu titik cahaya untuk setiap kebaikan kecil. Baca dan titipkan kisah gotong royong dari seluruh Indonesia, dipetakan lewat lima sila.">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#F4EBD9">
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#1B1712">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; object-src 'none'; base-uri 'self'; form-action 'none'">
+
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..700&family=Instrument+Sans:wght@400..700&display=swap">
+  <link rel="stylesheet" href="assets/css/tokens.css">
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/components.css">
+  <link rel="stylesheet" href="assets/css/motion.css">
+
+  <script src="assets/js/theme-boot.js"></script>
+  <script type="module" src="assets/js/main.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#konten">Lompat ke konten utama</a>
+
+  <!-- ===== SPRITE SVG (glyph lima sila + ikon UI) ===== -->
+  <svg class="sprite" width="0" height="0" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+    <!-- Glyph sila -->
+    <symbol id="g-sila-1" viewBox="0 0 24 24"><path d="M12 3.2l2.4 5.8 6.2.5-4.7 4.1 1.5 6.1L12 16.4l-5.4 3.3 1.5-6.1-4.7-4.1 6.2-.5z"/></symbol>
+    <symbol id="g-sila-2" viewBox="0 0 24 24"><rect x="2.5" y="8" width="11" height="8" rx="4"/><rect x="10.5" y="8" width="11" height="8" rx="4"/></symbol>
+    <symbol id="g-sila-3" viewBox="0 0 24 24"><path d="M4.5 11.5a4 4 0 0 1 2.2-6.9 5.5 5.5 0 0 1 10.6 0 4 4 0 0 1 2.2 6.9z"/><path d="M12 11.5V21M8 11.5V18M16 11.5V18"/></symbol>
+    <symbol id="g-sila-4" viewBox="0 0 24 24"><path d="M8 9.5C5.5 9.5 3.8 8 3.5 5M16 9.5c2.5 0 4.2-1.5 4.5-4.5"/><path d="M8 9.5h8l-.9 6.2a3.1 3.1 0 0 1-6.2 0z"/><circle cx="10.2" cy="12.2" r=".7" fill="currentColor"/><circle cx="13.8" cy="12.2" r=".7" fill="currentColor"/></symbol>
+    <symbol id="g-sila-5" viewBox="0 0 24 24"><path d="M12 21V3.5M12 8.5C9.5 8.5 8.5 6.5 8.5 4.5 11 4.5 12 6.5 12 8.5zM12 8.5c2.5 0 3.5-2 3.5-4-2.5 0-3.5 2-3.5 4zM12 13c-2.5 0-3.5-2-3.5-4 2.5 0 3.5 2 3.5 4zM12 13c2.5 0 3.5-2 3.5-4-2.5 0-3.5 2-3.5 4zM12 17.5c-2.5 0-3.5-2-3.5-4 2.5 0 3.5 2 3.5 4zM12 17.5c2.5 0 3.5-2 3.5-4-2.5 0-3.5 2-3.5 4z"/><circle cx="6" cy="19.5" r="1.8"/><circle cx="18" cy="19.5" r="1.8"/></symbol>
+    <!-- Ikon UI -->
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></symbol>
+    <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20.5S4.5 15.9 4.5 10.5A4.2 4.2 0 0 1 12 8a4.2 4.2 0 0 1 7.5 2.5c0 5.4-7.5 10-7.5 10z"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-send" viewBox="0 0 24 24"><path d="M21 3L10 14M21 3l-7 18-4-7-7-4z"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18 14 14 0 0 1 0-18z"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 4.5C4 3.7 4.7 3 5.5 3H19v15H5.5C4.7 18 4 18.7 4 19.5S4.7 21 5.5 21H19"/></symbol>
+    <symbol id="i-pen" viewBox="0 0 24 24"><path d="M4 20l1-4L16.5 4.5a2.1 2.1 0 0 1 3 3L8 19zM14.5 6.5l3 3"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.8h.01"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24"><path d="M8.5 5v14M15.5 5v14"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4.5l12 7.5-12 7.5z"/></symbol>
+    <symbol id="i-retry" viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.5-5.8M20 4v5h-5"/></symbol>
+    <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></symbol>
+  </svg>
+
+  <!-- ===== HEADER & NAVIGASI (maks. 5 item) ===== -->
+  <header class="site-header">
+    <div class="site-header__bar container">
+      <a class="brand" href="#peta" aria-label="Titik Gotong Royong, kembali ke peta">
+        <svg class="brand__mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+          <circle class="brand__ring" cx="16" cy="16" r="13.5"/>
+          <ellipse class="brand__ring" cx="16" cy="16" rx="6" ry="13.5"/>
+          <path class="brand__ring" d="M2.5 16h27"/>
+          <circle class="brand__dot" cx="21.5" cy="10.5" r="3.4"/>
+        </svg>
+        <span class="brand__name">Titik Gotong Royong</span>
+      </a>
+
+      <nav class="site-nav" aria-label="Navigasi utama">
+        <ul class="site-nav__list">
+          <li><a class="site-nav__link" href="#peta"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-globe"/></svg><span>Peta</span></a></li>
+          <li><a class="site-nav__link" href="#kisah"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-book"/></svg><span>Kisah</span></a></li>
+          <li><a class="site-nav__link" href="#lima-sila"><svg class="icon" aria-hidden="true" focusable="false"><use href="#g-sila-1"/></svg><span>Lima Sila</span></a></li>
+          <li><a class="site-nav__link" href="#tulis"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-pen"/></svg><span>Tulis Kisah</span></a></li>
+          <li><a class="site-nav__link" href="#tentang"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-info"/></svg><span>Tentang</span></a></li>
+        </ul>
+      </nav>
+
+      <button class="btn btn--icon theme-toggle" id="theme-toggle" type="button" aria-label="Ganti tema terang atau gelap" aria-pressed="false">
+        <svg class="icon icon--moon" aria-hidden="true" focusable="false"><use href="#i-moon"/></svg>
+        <svg class="icon icon--sun" aria-hidden="true" focusable="false"><use href="#i-sun"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main id="konten" tabindex="-1">
+    <noscript><p class="noscript">Situs ini memerlukan JavaScript untuk menampilkan peta dan kisah warga. Silakan aktifkan JavaScript di browsermu.</p></noscript>
+
+    <!-- ===== 01 · PETA ===== -->
+    <section id="peta" class="peta" aria-labelledby="judul-peta">
+      <div class="container peta__grid">
+        <div class="peta__intro">
+          <p class="kicker" data-reveal><span class="kicker__no" aria-hidden="true">01</span> Peta kisah</p>
+          <h1 id="judul-peta" class="display" data-reveal data-delay="1">Satu <em>titik cahaya</em> untuk setiap kebaikan kecil.</h1>
+          <p class="lede" data-reveal data-delay="2">Setiap kali seseorang menitipkan satu kisah, satu titik menyala di provinsinya. Putar globenya, temukan titik yang berdenyut, lalu baca apa yang diam-diam membuat kita tetap bersama.</p>
+          <div class="cta-row" data-reveal data-delay="3">
+            <a class="btn btn--primary btn--lg" href="#tulis">Tulis kisahmu <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></a>
+            <a class="btn btn--ghost btn--lg" href="#kisah">Baca kisah warga</a>
+          </div>
+          <dl class="stats" data-reveal data-delay="4">
+            <div class="stats__item"><dt>Kisah</dt><dd id="stat-kisah">–</dd></div>
+            <div class="stats__item"><dt>Provinsi</dt><dd id="stat-provinsi">–</dd></div>
+            <div class="stats__item"><dt>Respons</dt><dd id="stat-peluk">–</dd></div>
+          </dl>
+        </div>
+
+        <div class="peta__stage">
+          <div class="globe" id="globe-stage" role="group" aria-label="Visualisasi globe titik kisah. Data yang sama tersedia di tabel provinsi di bawah." aria-describedby="globe-hint">
+            <!-- Poster statis: tampil seketika (mencegah CLS), jadi fallback jika WebGL tidak tersedia -->
+            <svg id="fallback-map" class="globe__fallback" viewBox="0 0 400 400" role="img" aria-label="Peta titik statis kisah warga">
+              <circle class="g-sphere" cx="200" cy="200" r="180"/>
+              <g class="g-line">
+                <ellipse cx="200" cy="200" rx="60" ry="180"/>
+                <ellipse cx="200" cy="200" rx="120" ry="180"/>
+                <line x1="200" y1="20" x2="200" y2="380"/>
+                <line x1="20" y1="200" x2="380" y2="200"/>
+                <line x1="30.3" y1="140" x2="369.7" y2="140"/>
+                <line x1="30.3" y1="260" x2="369.7" y2="260"/>
+                <line x1="65.8" y1="80" x2="334.2" y2="80"/>
+                <line x1="65.8" y1="320" x2="334.2" y2="320"/>
+              </g>
+              <circle class="g-outline" cx="200" cy="200" r="180"/>
+              <g id="fallback-dots"></g>
+            </svg>
+            <canvas id="globe-canvas" class="globe__canvas" aria-hidden="true"></canvas>
+            <div id="globe-tip" class="globe__tip" role="status" hidden></div>
+          </div>
+          <div class="globe__bar">
+            <p id="globe-hint" class="hint">Seret untuk memutar. Titik yang lebih besar berarti lebih banyak kisah.</p>
+            <button id="btn-rotasi" class="btn btn--ghost btn--sm" type="button" aria-pressed="false">
+              <svg class="icon icon--pause" aria-hidden="true" focusable="false"><use href="#i-pause"/></svg>
+              <svg class="icon icon--play" aria-hidden="true" focusable="false"><use href="#i-play"/></svg>
+              <span>Jeda putaran</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="container peta__controls">
+        <div class="filter" role="group" aria-labelledby="filter-label">
+          <p id="filter-label" class="filter__label">Saring menurut sila</p>
+          <ul class="filter__list">
+            <li><button class="chip" type="button" data-sila="0" aria-pressed="true">Semua</button></li>
+            <li><button class="chip" type="button" data-sila="1" aria-pressed="false"><svg class="icon" aria-hidden="true" focusable="false"><use href="#g-sila-1"/></svg><span><span class="chip__no">I</span> Ketuhanan</span></button></li>
+            <li><button class="chip" type="button" data-sila="2" aria-pressed="false"><svg class="icon" aria-hidden="true" focusable="false"><use href="#g-sila-2"/></svg><span><span class="chip__no">II</span> Kemanusiaan</span></button></li>
+            <li><button class="chip" type="button" data-sila="3" aria-pressed="false"><svg class="icon" aria-hidden="true" focusable="false"><use href="#g-sila-3"/></svg><span><span class="chip__no">III</span> Persatuan</span></button></li>
+            <li><button class="chip" type="button" data-sila="4" aria-pressed="false"><svg class="icon" aria-hidden="true" focusable="false"><use href="#g-sila-4"/></svg><span><span class="chip__no">IV</span> Kerakyatan</span></button></li>
+            <li><button class="chip" type="button" data-sila="5" aria-pressed="false"><svg class="icon" aria-hidden="true" focusable="false"><use href="#g-sila-5"/></svg><span><span class="chip__no">V</span> Keadilan</span></button></li>
+          </ul>
+        </div>
+
+        <details class="data-table">
+          <summary>Lihat data kisah per provinsi (tabel)</summary>
+          <div class="table-wrap" tabindex="0" role="region" aria-label="Tabel jumlah kisah per provinsi">
+            <table>
+              <caption class="sr-only">Jumlah kisah yang tampil di setiap provinsi</caption>
+              <thead><tr><th scope="col">Provinsi</th><th scope="col" class="num">Kisah</th></tr></thead>
+              <tbody id="prov-body"></tbody>
+            </table>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <!-- ===== 02 · KISAH ===== -->
+    <section id="kisah" class="section" aria-labelledby="judul-kisah">
+      <div class="container">
+        <header class="section__head">
+          <p class="kicker"><span class="kicker__no" aria-hidden="true">02</span> Kisah warga</p>
+          <div class="section__title">
+            <h2 id="judul-kisah" data-reveal>Hal-hal kecil yang diam-diam menjaga kita.</h2>
+            <p class="lede" data-reveal data-delay="1">Tidak ada pidato di sini. Hanya nasi bungkus, jadwal antar makan, dan rapat kampung yang berlangsung terlalu lama.</p>
+          </div>
+        </header>
+
+        <p id="filter-status" class="filter-status" role="status" aria-live="polite"></p>
+
+        <ul id="story-list" class="story-grid" aria-busy="true">
+          <li class="story-card story-card--skeleton" aria-hidden="true"><div class="story-card__inner"><span class="skeleton skeleton--short"></span><span class="skeleton skeleton--title"></span><span class="skeleton"></span><span class="skeleton"></span><span class="skeleton skeleton--short"></span></div></li>
+          <li class="story-card story-card--skeleton" aria-hidden="true"><div class="story-card__inner"><span class="skeleton skeleton--short"></span><span class="skeleton skeleton--title"></span><span class="skeleton"></span><span class="skeleton"></span><span class="skeleton skeleton--short"></span></div></li>
+          <li class="story-card story-card--skeleton" aria-hidden="true"><div class="story-card__inner"><span class="skeleton skeleton--short"></span><span class="skeleton skeleton--title"></span><span class="skeleton"></span><span class="skeleton"></span><span class="skeleton skeleton--short"></span></div></li>
+        </ul>
+
+        <div id="story-empty" class="state" hidden>
+          <p class="state__title">Belum ada kisah di sini.</p>
+          <p>Mungkin kamu bisa jadi yang pertama menyalakan titik ini.</p>
+          <a class="btn btn--primary" href="#tulis">Tulis kisah</a>
+        </div>
+
+        <div id="story-error" class="state state--error" role="alert" hidden>
+          <p class="state__title">Kisahnya belum berhasil dimuat.</p>
+          <p>Periksa sambunganmu, lalu coba lagi.</p>
+          <button id="btn-coba-lagi" class="btn btn--ghost" type="button"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-retry"/></svg> Coba lagi</button>
+        </div>
+
+        <div class="story-more"><button id="btn-muat-lagi" class="btn btn--ghost" type="button" hidden>Muat lebih banyak</button></div>
+      </div>
+    </section>
+
+    <!-- ===== 03 · LIMA SILA ===== -->
+    <section id="lima-sila" class="section section--tint" aria-labelledby="judul-sila">
+      <div class="container">
+        <header class="section__head">
+          <p class="kicker"><span class="kicker__no" aria-hidden="true">03</span> Lima sila</p>
+          <div class="section__title">
+            <h2 id="judul-sila" data-reveal>Lima sila, dibaca lewat urusan sehari-hari.</h2>
+            <p class="lede" data-reveal data-delay="1">Bukan hafalan upacara Senin pagi. Coba lihat di mana kelimanya sudah bekerja tanpa pernah diumumkan.</p>
+          </div>
+        </header>
+
+        <ol class="sila-list">
+          <li class="sila" data-sila="1" data-reveal>
+            <p class="sila__no" aria-hidden="true">I</p>
+            <svg class="icon sila__glyph" aria-hidden="true" focusable="false"><use href="#g-sila-1"/></svg>
+            <div class="sila__body">
+              <h3 class="sila__title"><span class="sr-only">Sila ke-1: </span>Ketuhanan Yang Maha Esa</h3>
+              <p class="sila__text">Percaya itu urusan pribadi, saling menjaga itu urusan bersama. Ia terlihat saat tetangga ikut berjaga di gang pada hari raya yang bukan miliknya.</p>
+              <button class="btn btn--text" type="button" data-filter-sila="1">Lihat kisah sila ini <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></button>
+            </div>
+          </li>
+          <li class="sila" data-sila="2" data-reveal>
+            <p class="sila__no" aria-hidden="true">II</p>
+            <svg class="icon sila__glyph" aria-hidden="true" focusable="false"><use href="#g-sila-2"/></svg>
+            <div class="sila__body">
+              <h3 class="sila__title"><span class="sr-only">Sila ke-2: </span>Kemanusiaan yang Adil dan Beradab</h3>
+              <p class="sila__text">Beradab bukan soal tata krama di meja makan. Ia soal tidak membiarkan orang lain berjalan sendirian ketika sedang jatuh.</p>
+              <button class="btn btn--text" type="button" data-filter-sila="2">Lihat kisah sila ini <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></button>
+            </div>
+          </li>
+          <li class="sila" data-sila="3" data-reveal>
+            <p class="sila__no" aria-hidden="true">III</p>
+            <svg class="icon sila__glyph" aria-hidden="true" focusable="false"><use href="#g-sila-3"/></svg>
+            <div class="sila__body">
+              <h3 class="sila__title"><span class="sr-only">Sila ke-3: </span>Persatuan Indonesia</h3>
+              <p class="sila__text">Bersatu tidak berarti seragam. Kita boleh berbeda logat, selera sambal, dan cara berdoa, lalu tetap memilih berjalan bersama.</p>
+              <button class="btn btn--text" type="button" data-filter-sila="3">Lihat kisah sila ini <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></button>
+            </div>
+          </li>
+          <li class="sila" data-sila="4" data-reveal>
+            <p class="sila__no" aria-hidden="true">IV</p>
+            <svg class="icon sila__glyph" aria-hidden="true" focusable="false"><use href="#g-sila-4"/></svg>
+            <div class="sila__body">
+              <h3 class="sila__title"><span class="sr-only">Sila ke-4: </span>Kerakyatan yang Dipimpin oleh Hikmat Kebijaksanaan dalam Permusyawaratan/Perwakilan</h3>
+              <p class="sila__text">Rapat yang panjang memang melelahkan. Tapi keputusan yang lahir setelah semua suara didengar biasanya lebih tahan lama daripada yang diketok cepat.</p>
+              <button class="btn btn--text" type="button" data-filter-sila="4">Lihat kisah sila ini <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></button>
+            </div>
+          </li>
+          <li class="sila" data-sila="5" data-reveal>
+            <p class="sila__no" aria-hidden="true">V</p>
+            <svg class="icon sila__glyph" aria-hidden="true" focusable="false"><use href="#g-sila-5"/></svg>
+            <div class="sila__body">
+              <h3 class="sila__title"><span class="sr-only">Sila ke-5: </span>Keadilan Sosial bagi Seluruh Rakyat Indonesia</h3>
+              <p class="sila__text">Keadilan sering dimulai dari hal kecil: porsi yang cukup untuk semua, giliran yang jelas, dan tidak ada yang pulang dengan perut kosong.</p>
+              <button class="btn btn--text" type="button" data-filter-sila="5">Lihat kisah sila ini <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></button>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ===== 04 · TULIS KISAH ===== -->
+    <section id="tulis" class="section" aria-labelledby="judul-tulis">
+      <div class="container tulis__grid">
+        <div class="tulis__intro">
+          <p class="kicker"><span class="kicker__no" aria-hidden="true">04</span> Tulis kisah</p>
+          <h2 id="judul-tulis">Kamu punya satu? Titipkan di sini.</h2>
+          <p class="lede">Tidak perlu kisah besar. Cerita tentang tetangga yang meminjamkan tangga pun layak jadi satu titik.</p>
+          <ul class="notes">
+            <li><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-check"/></svg><span>Kisah dibaca dulu oleh pengelola sebelum tampil di peta.</span></li>
+            <li><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-check"/></svg><span>Tanpa tautan, tanpa nomor telepon, tanpa alamat rumah.</span></li>
+            <li><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-check"/></svg><span>Cukup nama panggilan. Boleh dikosongkan.</span></li>
+          </ul>
+        </div>
+
+        <form id="story-form" class="form" novalidate autocomplete="off" aria-describedby="form-help">
+          <p id="form-help" class="form__help">Kolom yang tidak bertanda “opsional” wajib diisi.</p>
+
+          <div class="field">
+            <label for="f-nama">Nama panggilan <span class="opt">(opsional)</span></label>
+            <input class="input" id="f-nama" name="nama" type="text" maxlength="40" autocomplete="nickname" aria-describedby="h-nama err-nama">
+            <p class="field__help" id="h-nama">Kosongkan jika ingin tampil sebagai “Warga”.</p>
+            <p class="field__error" id="err-nama" aria-live="polite" hidden></p>
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="f-provinsi">Provinsi</label>
+              <select class="input" id="f-provinsi" name="provinsi_kode" required aria-describedby="err-provinsi">
+                <option value="">Pilih provinsi</option>
+              </select>
+              <p class="field__error" id="err-provinsi" aria-live="polite" hidden></p>
+            </div>
+            <div class="field">
+              <label for="f-kota">Kota atau kabupaten <span class="opt">(opsional)</span></label>
+              <input class="input" id="f-kota" name="kota" type="text" maxlength="60" autocomplete="off" aria-describedby="err-kota">
+              <p class="field__error" id="err-kota" aria-live="polite" hidden></p>
+            </div>
+          </div>
+
+          <fieldset class="field fieldset" aria-describedby="h-sila err-sila">
+            <legend>Sila yang paling terasa di kisahmu</legend>
+            <p class="field__help" id="h-sila">Pilih satu. Tidak ada jawaban yang salah.</p>
+            <div class="sila-picker">
+              <label class="sila-opt" data-sila="1"><input class="sila-opt__input" type="radio" name="sila" value="1" required><span class="sila-opt__box"><svg class="icon sila-opt__glyph" aria-hidden="true" focusable="false"><use href="#g-sila-1"/></svg><span class="sila-opt__no">I</span><span class="sila-opt__name">Ketuhanan</span><svg class="icon sila-opt__check" aria-hidden="true" focusable="false"><use href="#i-check"/></svg></span></label>
+              <label class="sila-opt" data-sila="2"><input class="sila-opt__input" type="radio" name="sila" value="2"><span class="sila-opt__box"><svg class="icon sila-opt__glyph" aria-hidden="true" focusable="false"><use href="#g-sila-2"/></svg><span class="sila-opt__no">II</span><span class="sila-opt__name">Kemanusiaan</span><svg class="icon sila-opt__check" aria-hidden="true" focusable="false"><use href="#i-check"/></svg></span></label>
+              <label class="sila-opt" data-sila="3"><input class="sila-opt__input" type="radio" name="sila" value="3"><span class="sila-opt__box"><svg class="icon sila-opt__glyph" aria-hidden="true" focusable="false"><use href="#g-sila-3"/></svg><span class="sila-opt__no">III</span><span class="sila-opt__name">Persatuan</span><svg class="icon sila-opt__check" aria-hidden="true" focusable="false"><use href="#i-check"/></svg></span></label>
+              <label class="sila-opt" data-sila="4"><input class="sila-opt__input" type="radio" name="sila" value="4"><span class="sila-opt__box"><svg class="icon sila-opt__glyph" aria-hidden="true" focusable="false"><use href="#g-sila-4"/></svg><span class="sila-opt__no">IV</span><span class="sila-opt__name">Kerakyatan</span><svg class="icon sila-opt__check" aria-hidden="true" focusable="false"><use href="#i-check"/></svg></span></label>
+              <label class="sila-opt" data-sila="5"><input class="sila-opt__input" type="radio" name="sila" value="5"><span class="sila-opt__box"><svg class="icon sila-opt__glyph" aria-hidden="true" focusable="false"><use href="#g-sila-5"/></svg><span class="sila-opt__no">V</span><span class="sila-opt__name">Keadilan</span><svg class="icon sila-opt__check" aria-hidden="true" focusable="false"><use href="#i-check"/></svg></span></label>
+            </div>
+            <p class="field__error" id="err-sila" aria-live="polite" hidden></p>
+          </fieldset>
+
+          <div class="field">
+            <label for="f-judul">Judul kisah</label>
+            <input class="input" id="f-judul" name="judul" type="text" maxlength="80" required autocomplete="off" aria-describedby="h-judul err-judul">
+            <p class="field__help" id="h-judul">Singkat saja, misalnya “Nasi bungkus dari warung Bu Ani”.</p>
+            <p class="field__error" id="err-judul" aria-live="polite" hidden></p>
+          </div>
+
+          <div class="field">
+            <label for="f-cerita">Ceritanya</label>
+            <textarea class="input" id="f-cerita" name="cerita" rows="6" maxlength="600" required aria-describedby="h-cerita err-cerita"></textarea>
+            <p class="field__meta"><span class="field__help" id="h-cerita">Apa yang terjadi, dan siapa yang saling menjaga? Minimal 20 karakter.</span><span class="counter"><span id="cerita-count">0</span>/600</span></p>
+            <p class="field__error" id="err-cerita" aria-live="polite" hidden></p>
+          </div>
+
+          <p class="field__error" id="err-tautan" aria-live="polite" hidden></p>
+
+          <!-- Honeypot: disembunyikan dari manusia dan pembaca layar -->
+          <div class="hp" aria-hidden="true">
+            <label for="f-hp">Jangan diisi</label>
+            <input id="f-hp" name="hp" type="text" tabindex="-1" autocomplete="off">
+          </div>
+
+          <div class="form__actions">
+            <button class="btn btn--primary btn--lg" id="btn-kirim" type="submit"><span class="btn__label">Kirim kisah</span><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-send"/></svg></button>
+          </div>
+          <p id="form-status" class="form-status" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+
+    <!-- ===== 05 · TENTANG ===== -->
+    <section id="tentang" class="section section--tint" aria-labelledby="judul-tentang">
+      <div class="container">
+        <header class="section__head">
+          <p class="kicker"><span class="kicker__no" aria-hidden="true">05</span> Tentang</p>
+          <div class="section__title">
+            <h2 id="judul-tentang">Tentang titik-titik ini.</h2>
+          </div>
+        </header>
+        <div class="about__body prose">
+          <p>Titik Gotong Royong adalah ruang kecil untuk mengumpulkan kebaikan sehari-hari dari seluruh Indonesia. Pancasila tidak hanya hidup di buku pelajaran. Ia hidup di warung, di gang, dan di grup RT, dan di sini kita mencatatnya satu per satu.</p>
+          <h3>Bagaimana kisah ditampilkan</h3>
+          <p>Setiap kisah baru dibaca pengelola lebih dulu. Kisah yang sopan dan tidak memuat data pribadi akan disetujui dan menyala di peta. Kisah yang melanggar aturan dapat disembunyikan kapan saja.</p>
+          <h3>Soal data kamu</h3>
+          <p>Tidak ada akun dan tidak ada pelacak iklan. Browsermu membuat kode acak untuk membatasi spam, dan kode itu disimpan dalam bentuk hash, bukan aslinya. Jangan menuliskan nomor telepon atau alamat rumah di dalam kisah. Font situs ini dimuat dari Google Fonts.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <p>Titik Gotong Royong · 2026</p>
+      <p class="site-footer__note">Dibangun dengan HTML, CSS, JavaScript, dan Google Sheets.</p>
+      <a href="#konten">Kembali ke atas</a>
+    </div>
+  </footer>
+
+  <!-- ===== DIALOG KISAH UTUH ===== -->
+  <dialog id="story-dialog" class="dialog" aria-labelledby="dlg-title">
+    <div class="dialog__panel">
+      <header class="dialog__head">
+        <p class="badge" id="dlg-badge"></p>
+        <button class="btn btn--icon" id="dlg-close" type="button" aria-label="Tutup kisah"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-close"/></svg></button>
+      </header>
+      <h2 id="dlg-title" class="dialog__title"></h2>
+      <p class="dialog__meta" id="dlg-meta"></p>
+      <div class="dialog__body" id="dlg-body"></div>
+      <footer class="dialog__foot">
+        <button class="btn btn--ghost btn--sm" id="dlg-react" type="button" aria-pressed="false"><svg class="icon icon--heart" aria-hidden="true" focusable="false"><use href="#i-heart"/></svg><span>Saya merasa ini</span><span class="count" id="dlg-count">0</span></button>
+        <button class="btn btn--text btn--sm" id="dlg-share" type="button"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-link"/></svg> Salin tautan</button>
+      </footer>
+    </div>
+  </dialog>
+
+  <!-- ===== TEMPLATE KARTU KISAH (diisi JS dengan textContent) ===== -->
+  <template id="tpl-story">
+    <li class="story-card" data-sila="">
+      <article class="story-card__inner">
+        <header class="story-card__top">
+          <span class="badge"><svg class="icon" aria-hidden="true" focusable="false"><use data-glyph href="#g-sila-1"/></svg><span><span class="badge__no" data-field="roman"></span> <span data-field="silaNama"></span></span></span>
+          <span class="story-card__place" data-field="tempat"></span>
+        </header>
+        <h3 class="story-card__title" data-field="judul"></h3>
+        <p class="story-card__text" data-field="cerita"></p>
+        <footer class="story-card__foot">
+          <p class="story-card__by">Oleh <span data-field="nama"></span> · <time data-field="waktu"></time></p>
+          <div class="story-card__actions">
+            <button class="btn btn--ghost btn--sm" data-action="react" type="button" aria-pressed="false"><svg class="icon icon--heart" aria-hidden="true" focusable="false"><use href="#i-heart"/></svg><span>Saya merasa ini</span><span class="count" data-field="peluk">0</span></button>
+            <button class="btn btn--text btn--sm" data-action="open" type="button">Baca utuh <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></button>
+          </div>
+        </footer>
+      </article>
+    </li>
+  </template>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
