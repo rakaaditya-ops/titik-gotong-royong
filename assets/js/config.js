@@ -2,7 +2,7 @@
 export const CONFIG = {
   // Tempel URL Web App Apps Script (berakhiran /exec).
   // Dibiarkan kosong = MODE CONTOH (data lokal, tanpa Google Sheets).
-  APPS_SCRIPT_URL: '',
+  APPS_SCRIPT_URL: 'https://script.google.com/macros/s/AKfycbx12VKrJNmui0OZdKrYLFadPtsqsRo6NbzvpjITjy5B9uHQg-bmUDiwUis05i4P/exec',
 
   PAGE_SIZE: 9,
   TIMEOUT_MS: 12000,
