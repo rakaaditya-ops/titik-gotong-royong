@@ -1,0 +1,105 @@
+/* tokens.css — satu-satunya tempat nilai warna mentah boleh ditulis */
+:root {
+  color-scheme: light;
+
+  /* Permukaan & tinta */
+  --color-surface: #F4EBD9;
+  --color-surface-raised: #FBF6EA;
+  --color-surface-sunken: #EBDFC6;
+  --color-ink: #2A2118;
+  --color-ink-muted: #5B4B3B;
+
+  /* Aksen */
+  --color-accent: #A8431F;
+  --color-accent-strong: #8A3416;
+  --color-on-accent: #FBF6EA;
+  --color-brass: #7A5710;
+
+  /* Garis, fokus, status */
+  --color-line: #C9B896;          /* dekoratif */
+  --color-line-strong: #8F7C5E;   /* batas input/komponen, kontras ≥ 3:1 */
+  --color-focus: #1F5F6B;
+  --color-danger: #9B1C1C;
+  --color-success: #2F5F2A;
+  --color-scrim: rgb(26 20 14 / .62);
+
+  /* Lima sila: dipakai untuk glyph, garis, angka besar. Teks kecil tetap memakai --color-ink */
+  --sila-1: #9A6F14;
+  --sila-2: #A8431F;
+  --sila-3: #7A2E4D;
+  --sila-4: #1F5F6B;
+  --sila-5: #3F5B3A;
+
+  /* Bayangan */
+  --shadow-1: 0 1px 0 rgb(42 33 24 / .06), 0 10px 24px -14px rgb(42 33 24 / .35);
+  --shadow-3: 0 24px 60px -20px rgb(26 20 14 / .55);
+
+  /* Tipografi */
+  --font-display: "Fraunces", Georgia, "Times New Roman", serif;
+  --font-body: "Instrument Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.1875rem;
+  --text-xl: clamp(1.375rem, 1.1rem + 1.2vw, 1.875rem);
+  --text-2xl: clamp(1.875rem, 1.3rem + 2.4vw, 3.25rem);
+  --text-hero: clamp(2.5rem, 1.5rem + 4.5vw, 5.25rem);
+
+  /* Spasi (grid 8px) */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 1rem;
+  --space-4: 1.5rem;
+  --space-5: 2.5rem;
+  --space-6: 4rem;
+  --space-7: 6rem;
+  --radius: 6px;
+  --tap-min: 44px;
+
+  /* Tata letak */
+  --container: 72rem;
+  --gutter: clamp(1rem, 4vw, 2.5rem);
+  --header-h: 3.5rem;
+  --nav-h: 3.75rem;
+
+  /* Lapisan */
+  --z-header: 40;
+  --z-nav: 50;
+  --z-toast: 70;
+
+  /* Motion: exit lebih cepat dari enter */
+  --dur-enter: 360ms;
+  --dur-exit: 200ms;
+  --ease-out: cubic-bezier(.22, 1, .36, 1);
+  --ease-in: cubic-bezier(.4, 0, 1, 1);
+  --ease-in-out: cubic-bezier(.65, 0, .35, 1);
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --color-surface: #1B1712;
+  --color-surface-raised: #262019;
+  --color-surface-sunken: #15110D;
+  --color-ink: #F1E7D2;
+  --color-ink-muted: #C2B59C;
+  --color-accent: #E27A55;
+  --color-accent-strong: #F0916F;
+  --color-on-accent: #1B1712;
+  --color-brass: #E0B04A;
+  --color-line: #4A4033;
+  --color-line-strong: #8A7B64;
+  --color-focus: #5CB5C4;
+  --color-danger: #FF8F85;
+  --color-success: #8DBB7E;
+  --color-scrim: rgb(0 0 0 / .72);
+  --sila-1: #E0B04A;
+  --sila-2: #E27A55;
+  --sila-3: #D98BAE;
+  --sila-4: #5CB5C4;
+  --sila-5: #8DBB7E;
+  --shadow-1: 0 1px 0 rgb(0 0 0 / .3), 0 10px 24px -14px rgb(0 0 0 / .7);
+  --shadow-3: 0 24px 60px -20px rgb(0 0 0 / .85);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root { --dur-enter: 0.01ms; --dur-exit: 0.01ms; }
+}
